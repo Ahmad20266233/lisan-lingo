@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lisan Lingo - القاموس التركي الذكي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'background': 'var(--color-background)',
+              'surface': 'var(--color-surface)',
+              'surface-light': 'var(--color-surface-light)',
+              'border': 'var(--color-border)',
+              'text-primary': 'var(--color-text-primary)',
+              'text-secondary': 'var(--color-text-secondary)',
+              'accent': 'var(--color-accent)',
+              'accent-darker': 'var(--color-accent-darker)',
+              'error': 'var(--color-error)',
+              'error-surface': 'var(--color-error-surface)',
+              'error-border': 'var(--color-error-border)',
+              'text-on-accent': 'var(--color-text-on-accent)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+      
+      :root {
+        --color-background: #FDFCFB;
+        --color-surface: #F5F2EF;
+        --color-surface-light: #EBE8E5;
+        --color-border: #D6D3D1;
+        --color-text-primary: #292524;
+        --color-text-secondary: #78716C;
+        --color-accent: #D9A456;
+        --color-accent-darker: #C59C5A;
+        --color-error: #B91C1C;
+        --color-error-surface: rgba(185, 28, 28, 0.1);
+        --color-error-border: rgba(185, 28, 28, 0.5);
+        --color-text-on-accent: #211B12;
+      }
+
+      html.dark {
+        --color-background: #1C1917;
+        --color-surface: #2A2623;
+        --color-surface-light: #3C3835;
+        --color-border: #3C3835;
+        --color-text-primary: #EDEAE6;
+        --color-text-secondary: #A39E99;
+        --color-accent: #E0B36B;
+        --color-accent-darker: #C59C5A;
+        --color-error: #EF9A9A;
+        --color-error-surface: rgba(239, 154, 154, 0.1);
+        --color-error-border: rgba(239, 154, 154, 0.5);
+        --color-text-on-accent: #211B12;
+      }
+      
+      body {
+        font-family: 'Cairo', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Hide Vite Error Overlay */
+      vite-error-overlay { display: none !important; }
+
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .animate-fade-in-fast {
+        animation: fadeInFast 0.2s ease-out forwards;
+      }
+
+      @keyframes fadeInFast {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <script>
+      // Prevents FOUC (Flash of Unstyled Content)
+      (function() {
+        const theme = localStorage.getItem('lisanLingoTheme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
